@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Parnita | Experiencia Gastronómica Premium</title>
+    <meta name="description" content="La auténtica experiencia de El Parnita. Cocina mexicana contemporánea.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. CORE VARIABLES & RESET
+           ========================================= */
+        :root {
+            /* Palette: Earthy, Spicy, Premium */
+            --primary: #D35400;      /* Burnt Orange */
+            --primary-dark: #A04000;
+            --secondary: #1F2937;    /* Charcoal */
+            --accent: #F59E0B;       /* Marigold */
+            --bg-body: #FAFAF9;      /* Warm Paper */
+            --bg-white: #FFFFFF;
+            --text-main: #333333;
+            --text-light: #777777;
+            --success: #10B981;
+            
+            /* Dimensions */
+            --header-height: 80px;
+            --container-width: 1200px;
+            --border-radius: 12px;
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            
+            /* Transitions */
+            --trans-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --trans-smooth: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--trans-fast); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        button, input, select, textarea { font-family: inherit; }
+
+        /* =========================================
+           2. UTILITY CLASSES & ANIMATIONS
+           ========================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            transition: var(--trans-fast);
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(211, 84, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+        .btn-outline:hover { background: white; color: var(--secondary); }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Floating Animation for Food */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+
+        /* =========================================
+           3. HEADER & NAVIGATION
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--secondary);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 2px; background: var(--primary);
+            transition: var(--trans-fast);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .header-icons { display: flex; align-items: center; gap: 25px; }
+        
+        .cart-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            transition: transform 0.2s;
+        }
+        .cart-trigger:hover { transform: scale(1.1); color: var(--primary); }
+        .cart-count {
+            position: absolute;
+            top: -8px; right: -10px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: var(--header-height);
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* =========================================
+           5. DIGITAL MENU SECTION
+           ========================================= */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .section-title span {
+            color: var(--primary);
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--trans-fast);
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-img-wrapper {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .menu-info { padding: 25px; }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .menu-title { font-size: 1.4rem; font-weight: 700; }
+        .menu-price { 
+            color: var(--primary); 
+            font-weight: 700; 
+            font-size: 1.2rem; 
+        }
+
+        .menu-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--secondary);
+            background: transparent;
+            color: var(--secondary);
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--trans-fast);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* =========================================
+           6. RESERVATION SECTION
+           ========================================= */
+        #reservation {
+            background: var(--secondary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .reservation-content h2 { color: white; margin-bottom: 20px; font-size: 3rem; }
+        .reservation-content p { color: #aaa; margin-bottom: 30px; font-size: 1.1rem; }
+
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            color: var(--text-main);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        /* =========================================
+           7. SLIDE-OUT CART DRAWER (THE "SIDE" UI)
+           ========================================= */
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            opacity: 0; pointer-events: none;
+            transition: var(--trans-fast);
+        }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0; right: -500px;
+            width: 450px; height: 100%;
+            background: white;
+            z-index: 2001;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: var(--trans-smooth);
+            display: flex; flex-direction: column;
+        }
+        .cart-drawer.open { right: 0; }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-body);
+        }
+        .cart-header h3 { font-size: 1.5rem; margin: 0; }
+        .close-cart { font-size: 1.5rem; cursor: pointer; color: #999; transition: 0.2s; }
+        .close-cart:hover { color: var(--primary); }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 15px; margin-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); }}
+
+        .item-details h4 { font-size: 1rem; margin-bottom: 4px; }
+        .item-price { color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+        
+        .remove-btn {
+            color: #e74c3c;
+            cursor: pointer;
+            width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .remove-btn:hover { background: #fee; }
+
+        .cart-footer {
+            padding: 30px;
+            border-top: 1px solid #eee;
+            background: var(--bg-body);
+        }
+
+        .cart-table-select {
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .cart-table-select label {
+            display: block; font-weight: 700; margin-bottom: 8px; color: var(--secondary);
+        }
+
+        .total-row {
+            display: flex; justify-content: space-between;
+            font-size: 1.4rem; font-weight: 900;
+            margin-bottom: 20px; color: var(--secondary);
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 16px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background: #1ebc57; transform: translateY(-2px); }
+
+        /* =========================================
+           8. FOOTER
+           ========================================= */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+        .social-icons { margin-top: 15px; }
+        .social-icons i {
+            margin: 0 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .social-icons i:hover { color: var(--primary); }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Simplified for single file */
+            .reservation-container { grid-template-columns: 1fr; }
+            .cart-drawer { width: 100%; right: -100%; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">EL PARNITA</a>
+                <ul class="nav-links">
+                    <li><a href="#about">Historia</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#reservation">Reservas</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+                <div class="header-icons">
+                    <div class="cart-trigger" onclick="toggleCart()">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="floating">Sabores que Cuentan<br>Historias Reales</h1>
+            <p class="reveal">Ven a vivir la experiencia Parnita. Cocina mexicana auténtica con un toque moderno en el corazón de Roma Norte.</p>
+            <div class="reveal">
+                <a href="#menu" class="btn">Ordenar Ahora</a>
+                <a href="#reservation" class="btn btn-outline" style="margin-left: 15px;">Reservar Mesa</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container text-center reveal">
+            <span class="text-primary" style="font-weight: 700; letter-spacing: 2px;">DESDE 2010</span>
+            <h2 style="font-size: 2.5rem; margin: 15px 0;">Tradición & Vanguardia</h2>
+            <p style="max-width: 700px; margin: 0 auto; color: #666;">
+                El Parnita es más que una taquería; es un punto de encuentro. Utilizamos tortillas hechas a mano, ingredientes de pequeños productores y recetas familiares que han pasado de generación en generación.
+            </p>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Nuestro Menú Digital</h2>
+                <span>Selecciona tus platillos y ordénalos directamente a cocina</span>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 15px; margin-bottom: 40px;" class="reveal">
+                <button class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);" onclick="filterMenu('all')">Todos</button>
+                <button class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);" onclick="filterMenu('tacos')">Tacos</button>
+                <button class="btn btn-outline" style="border-color: var(--secondary); color: var(--secondary);" onclick="filterMenu('fuertes')">Platos Fuertes</button>
+            </div>
+
+            <div class="menu-grid" id="menuContainer">
+                </div>
+        </div>
+    </section>
+
+    <section id="reservation" class="section-padding">
+        <div class="container">
+            <div class="reservation-container reveal">
+                <div class="reservation-content">
+                    <h2>Reserva tu Mesa</h2>
+                    <p>Asegura tu lugar para disfrutar de la mejor atmósfera. Ideal para cumpleaños, cenas románticas o reuniones de negocios.</p>
+                    <div style="font-size: 1.2rem; margin-top: 20px;">
+                        <i class="fa-solid fa-phone" style="color: var(--accent); margin-right: 10px;"></i> +52 55 5264 7551
+                    </div>
+                </div>
+                
+                <div class="booking-form">
+                    <form id="reservationForm" onsubmit="sendReservationToWhatsapp(event)">
+                        <h3 style="margin-bottom: 20px; color: var(--secondary);">Solicitud de Reserva</h3>
+                        
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="resName" class="form-control" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Fecha</label>
+                                <input type="date" id="resDate" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Hora</label>
+                                <select id="resTime" class="form-control">
+                                    <option>01:00 PM</option>
+                                    <option>02:00 PM</option>
+                                    <option>03:00 PM</option>
+                                    <option>08:00 PM</option>
+                                    <option>09:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label>Número de Personas</label>
+                            <input type="number" id="resPeople" min="1" max="20" class="form-control" value="2">
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%; border: none;">
+                            <i class="fa-brands fa-whatsapp"></i> Confirmar Reserva
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h3>EL PARNITA</h3>
+            <p>Av. Yucatán No. 84, Roma Norte, CDMX</p>
+            <div class="social-icons">
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-twitter"></i>
+            </div>
+            <p style="margin-top: 20px;">&copy; 2026 El Parnita. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer">
+        <div class="cart-header">
+            <h3>Tu Orden</h3>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        
+        <div class="cart-body" id="cartItems">
+            <div style="text-align: center; margin-top: 50px; color: #999;">
+                <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                <p>Aún no has agregado platillos.</p>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-table-select">
+                <label for="tableNumber"><i class="fa-solid fa-chair"></i> Número de Mesa:</label>
+                <input type="number" id="tableNumber" class="form-control" placeholder="Ej. 5">
+            </div>
+
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="whatsapp-btn" onclick="sendOrderToWhatsapp()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar a Cocina
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================
+        // DATA: MENU ITEMS
+        // =========================================
+        const menuData = [
+            {
+                id: 1,
+                name: "Taco Viajero",
+                desc: "Lomo de cerdo y pierna cocinado con cítricos. Servido en tortilla azul.",
+                price: 90,
+                category: "tacos",
+                img: "https://images.unsplash.com/photo-1613514785940-daed07799d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Taco Carmelita",
+                desc: "Camarón empanizado especialidad de la casa con aderezo secreto.",
+                price: 95,
+                category: "tacos",
+                img: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Torta Ozumba",
+                desc: "Cecina asada, aguacate fresco, mayonesa casera y frijoles refritos.",
+                price: 126,
+                category: "fuertes",
+                img: "https://images.unsplash.com/photo-1624300626419-bda144dd1922?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "Rellenito",
+                desc: "Chipotle relleno de queso y frijoles, capeado y bañado en salsa roja.",
+                price: 85,
+                category: "fuertes",
+                img: "https://images.unsplash.com/photo-1564767667652-3d77d7fae298?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Taco Mondragón",
+                desc: "Pork belly confitado lentamente con especias y chiles secos.",
+                price: 70,
+                category: "tacos",
+                img: "https://images.unsplash.com/photo-1504185945330-dd4075db3304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Crema Poblana",
+                desc: "Crema del día servida con granos de elote y rajas.",
+                price: 60,
+                category: "fuertes",
+                img: "https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // =========================================
+        // STATE & CONSTANTS
+        // =========================================
+        let cart = [];
+        const WHATSAPP_NUMBER = "919641609686"; // Redirect Number
+
+        // =========================================
+        // INIT
+        // =========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            setupScrollObserver();
+            
+            // Set default date to today
+            document.getElementById('resDate').valueAsDate = new Date();
+        });
+
+        // =========================================
+        // RENDER MENU
+        // =========================================
+        function renderMenu(filter) {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = ''; // Clear
+
+            const filteredItems = filter === 'all' 
+                ? menuData 
+                : menuData.filter(item => item.category === filter);
+
+            filteredItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card reveal';
+                card.innerHTML = `
+                    <div class="menu-img-wrapper">
+                        <img src="${item.img}" alt="${item.name}">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-header">
+                            <h3 class="menu-title">${item.name}</h3>
+                            <span class="menu-price">$${item.price}</span>
+                        </div>
+                        <p class="menu-desc">${item.desc}</p>
+                        <button class="add-to-cart-btn" onclick="addToCart(${item.id})">
+                            <i class="fa-solid fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Re-trigger observer for new elements
+            setupScrollObserver();
+        }
+
+        function filterMenu(category) {
+            renderMenu(category);
+        }
+
+        // =========================================
+        // CART FUNCTIONS
+        // =========================================
+        function toggleCart() {
+            document.querySelector('.cart-drawer').classList.toggle('open');
+            document.querySelector('.cart-overlay').classList.toggle('open');
+        }
+
+        function addToCart(id) {
+            const item = menuData.find(i => i.id === id);
+            cart.push(item);
+            updateCartUI();
+            
+            // Open cart immediately to show added item (User Experience)
+            const drawer = document.querySelector('.cart-drawer');
+            if(!drawer.classList.contains('open')) toggleCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartContainer = document.getElementById('cartItems');
+            const countBadge = document.getElementById('cartCount');
+            const totalSpan = document.getElementById('cartTotal');
+
+            // Update Count
+            countBadge.innerText = cart.length;
+
+            // Calculate Total
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalSpan.innerText = `$${total.toFixed(2)}`;
+
+            // Render Items
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div style="text-align: center; margin-top: 50px; color: #999;">
+                        <i class="fa-solid fa-basket-shopping" style="font-size: 3rem; margin-bottom: 20px;"></i>
+                        <p>Tu carrito está vacío</p>
+                    </div>`;
+            } else {
+                cartContainer.innerHTML = cart.map((item, index) => `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h4>${item.name}</h4>
+                            <span class="item-price">$${item.price}</span>
+                        </div>
+                        <div class="remove-btn" onclick="removeFromCart(${index})">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // =========================================
+        // WHATSAPP: ORDERING (DIGITAL WAITER)
+        // =========================================
+        function sendOrderToWhatsapp() {
+            const tableInput = document.getElementById('tableNumber');
+            const tableVal = tableInput.value;
+
+            // Validation
+            if (cart.length === 0) {
+                alert("Agrega platillos antes de ordenar.");
+                return;
+            }
+            if (!tableVal) {
+                alert("Por favor, ingresa tu número de mesa.");
+                tableInput.focus();
+                return;
+            }
+
+            // Consolidate Items
+            const itemCounts = {};
+            cart.forEach(item => {
+                itemCounts[item.name] = (itemCounts[item.name] || 0) + 1;
+            });
+
+            // Build Message
+            let message = `*¡NUEVA ORDEN - MESA ${tableVal}!* 🍽️\n\n`;
+            
+            for (const [name, count] of Object.entries(itemCounts)) {
+                message += `▪️ ${count}x ${name}\n`;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            message += `\n*TOTAL: $${total.toFixed(2)}*`;
+            message += `\n\nPor favor, confirmar recibido.`;
+
+            // Redirect
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // =========================================
+        // WHATSAPP: RESERVATIONS
+        // =========================================
+        function sendReservationToWhatsapp(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('resName').value;
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+            const people = document.getElementById('resPeople').value;
+
+            let message = `*SOLICITUD DE RESERVA* 📅\n\n`;
+            message += `👤 *Nombre:* ${name}\n`;
+            message += `📅 *Fecha:* ${date}\n`;
+            message += `⏰ *Hora:* ${time}\n`;
+            message += `👥 *Personas:* ${people}\n`;
+            message += `\nEspero confirmación. Gracias.`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // =========================================
+        // ANIMATION OBSERVER
+        // =========================================
+        function setupScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+    </script>
+</body>
+</html>
